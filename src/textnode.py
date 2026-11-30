@@ -49,6 +49,5 @@ def text_node_to_html_node(text_node: "TextNode") -> LeafNode:
             if text_node.url is None:
                 raise ValueError("invalid URL")
             return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
-    raise ValueError(f"invalid text type: {text_node.text_type}")
-
-    return LeafNode(None, None, None)
+        case _:
+            raise ValueError(f"invalid text type: {text_node.text_type}")
